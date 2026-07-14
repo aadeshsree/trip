@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Trip Planner</title>
+    <link rel="icon" href="img/icob.jpg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="body">
+    <div class="box"><br><br>
+        <h1 style="font-size: 50px;">Smart Trip Planner</h1><br>
+        <h2 style="font-size: 30px;">Login Page</h2><br>
+        <h1><input type="text" id="username" placeholder="Enter Username" required style="font-size: 30px;margin-bottom: 10px;"></h1><br>
+<h1><input type="password" id="password" placeholder="Password" required style="font-size: 30px;margin-bottom: 10px;"></h1><br>
+<h1><button type="button" onclick="validate()" style="font-size: 30px;">Login</button></h1>
+<h1><button onclick="location.href='index.html'" style="font-size: 30px;">Home</button></h1>
+    </div>
+<script>
+    function validate(){
+        let name=document.getElementById("username").value;
+        let password=document.getElementById("password").value;
+        if ((name=='Aadesh' && password=='123') || (name=='Esak' && password=='esak04')){
+            alert("Login sucessful");
+            document.getElementById("loginBtn").innerHTML = username;
+        }else{
+            alert("Invalid user name");
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+.top-icon-1{
+    font-family: Billabong, cursive;
+    font-size: 100px;
+    font-weight:bold;
+    color: black;
+    letter-spacing: 1;
+    line-height: 1;
+}
+.body{
+    background-image: url(img/bg.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.footer{
+    background-color: black;
+    color: white;
+}
+nav {
+            text-align:center;
+            padding-top: 20px;
+            text-indent: 0%;
+            height: 70px;
+            width:auto   
+        }
+        h1,ul,li{
+            display: inline;
+           
+        }
+        ul{
+            margin-left: 40%;
+        }
+
+
+.gallery img{
+    width:45%;
+    height:40%;
+    border-radius:10px;
+}
+.box{
+    text-align: center;
+    width: 500px;
+    height: 400px;
+    border: 2px solid black;
+    border-width: 10px;
+    border-radius: 80px;
+    background-color: transparent;
+    padding: 20px;
+    margin-left: 500px;
+    margin-top: 20px;
+}
