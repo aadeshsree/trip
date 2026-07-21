@@ -1,32 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Trip Planner</title>
-    <link rel="icon" href="img/icob.jpg">
+    <title>Smart Trip Planner - Login</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://kit.fontawesome.com/6b8b40c1b8.js" crossorigin="anonymous"></script>
+
 </head>
-<body class="body">
-    <div class="box"><br><br>
-        <h1 style="font-size: 50px;">Smart Trip Planner</h1><br>
-        <h2 style="font-size: 30px;">Login Page</h2><br>
-        <h1><input type="text" id="username" placeholder="Enter Username" required style="font-size: 30px;margin-bottom: 10px;"></h1><br>
-<h1><input type="password" id="password" placeholder="Password" required style="font-size: 30px;margin-bottom: 10px;"></h1><br>
-<h1><button type="button" onclick="validate()" style="font-size: 30px;">Login</button></h1>
-<h1><button onclick="location.href='index.html'" style="font-size: 30px;">Home</button></h1>
+
+<body class="login-body">
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <h1>Smart Trip Planner</h1>
+
+            <p>Plan Your Journey Smartly</p>
+
+            <div class="input-group">
+
+                <label>Email</label>
+
+                <input type="email" id="email" placeholder="Enter Email">
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <input type="password" id="password" placeholder="Enter Password">
+
+            </div>
+
+            <button onclick="login()">Login</button>
+
+            <button class="register-btn" onclick="register()">
+                Register
+            </button>
+
+        </div>
+
     </div>
-<script>
-    function validate(){
-        let name=document.getElementById("username").value;
-        let password=document.getElementById("password").value;
-        if ((name=='Aadesh' && password=='123') || (name=='Esak' && password=='esak04')){
-            alert("Login sucessful");
-            document.getElementById("loginBtn").innerHTML = username;
-        }else{
-            alert("Invalid user name");
-        }
-    }
-</script>
+
+    <script src="script.js"></script>
+
 </body>
+
 </html>

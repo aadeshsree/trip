@@ -4,32 +4,251 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Trip Planner</title>
-    <link rel="icon" href="img/icob.jpg">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body class="body">
-   
-   <nav>
-<b><h1 class="top-icon-1" >Smart Trip Planner</h1></b>
-<ul>
-<li style="font-size: 15px;"><img src="img/location.webp" width="20px"><em>LOCATION</em></li>
-<li><button onclick="location.href='login.html'" id="loginBtn"><i style="font-size: 20px;">Login</i></button></li>
-</ul>
 
-   </nav>
-   <br><br><br>
-   <h1 style="color: rgb(0, 0, 0);">Famous Tourist Places</h1><br>
-   <div class="gallery">
-    <img src="img/img1.jpeg" alt="Image 1">
-    <img src="img/img2'.jpeg" alt="Image 2">
-    <img src="img/img3.jpeg" alt="Image 3">
-    <img src="img/img4.jpeg" alt="Image 4" height="100px">
-   </div>
-   <footer class="footer">
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://kit.fontawesome.com/6b8b40c1b8.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+<header>
+
+    <h2>🌍 Smart Trip Planner</h2>
+
     <nav>
-<b><h1>Contact : aaaaaaaaa</h1><h1 style="color: black;">...............</h1></b>
-<h1>Address : Coimbatore,Head Office</h1><h1 style="color: black;">.............................</h1>
-<h1>Email : abc@gmail.com</h1>
+
+        <a href="#">Home</a>
+        <a href="#planner">Planner</a>
+        <a href="#places">Places</a>
+        <a href="#hotels">Hotels</a>
+        <a href="#bike">Bike Rental</a>
+
+        <button onclick="toggleTheme()" class="theme-btn">
+            🌙
+        </button>
+
+        <button onclick="logout()" class="logout-btn">
+            Logout
+        </button>
+
+    </nav>
+
+</header>
+
+<!-- Hero -->
+
+<section class="hero">
+
+    <h1>Plan Your Dream Trip</h1>
+
+    <p>
+        Get hotels, weather, bike rentals and tourist places in one click.
+    </p>
+
+</section>
+
+<!-- Planner -->
+
+<section id="planner" class="planner">
+
+    <h2>Trip Planner</h2>
+
+    <div class="form">
+
+        <input type="text"
+        id="source"
+        placeholder="Source">
+
+        <input type="text"
+        id="destination"
+        placeholder="Destination">
+
+        <input type="number"
+        id="days"
+        placeholder="Number of Days">
+
+        <input type="number"
+        id="budget"
+        placeholder="Budget">
+
+        <button onclick="planTrip()">
+            Plan Trip
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Result -->
+
+<section>
+
+    <div id="result" class="result"></div>
+
+</section>
+
+<!-- Tourist Places -->
+
+<section id="places">
+
+<h2>Popular Tourist Places</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>🏔 Ooty</h3>
+
+<p>Botanical Garden, Doddabetta Peak, Tea Estates.</p>
+
+</div>
+
+<div class="card">
+
+<h3>🌊 Kanyakumari</h3>
+
+<p>Sunrise, Vivekananda Rock, Beach.</p>
+
+</div>
+
+<div class="card">
+
+<h3>🏝 Goa</h3>
+
+<p>Beaches, Nightlife, Water Sports.</p>
+
+</div>
+
+<div class="card">
+
+<h3>⛰ Munnar</h3>
+
+<p>Tea Gardens, Echo Point, Hills.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Hotels -->
+
+<section id="hotels">
+
+<h2>Recommended Hotels</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>⭐⭐⭐⭐ Hotel Paradise</h3>
+
+<p>₹2500 / Night</p>
+
+</div>
+
+<div class="card">
+
+<h3>⭐⭐⭐⭐⭐ Luxury Inn</h3>
+
+<p>₹4500 / Night</p>
+
+</div>
+
+<div class="card">
+
+<h3>⭐⭐⭐ Budget Stay</h3>
+
+<p>₹1200 / Night</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Bike Rental -->
+
+<section id="bike">
+
+<h2>Bike Rentals</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Royal Enfield</h3>
+
+<p>₹1200 / Day</p>
+
+</div>
+
+<div class="card">
+
+<h3>Yamaha MT15</h3>
+
+<p>₹900 / Day</p>
+
+</div>
+
+<div class="card">
+
+<h3>Scooty</h3>
+
+<p>₹500 / Day</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Weather -->
+
+<section>
+
+<h2>Today's Weather</h2>
+
+<div class="weather">
+
+<h3>☀ Sunny</h3>
+
+<p>Temperature : 30°C</p>
+
+<p>Humidity : 60%</p>
+
+</div>
+
+</section>
+
+<!-- Google Maps -->
+
+<section>
+
+<h2>Open Google Maps</h2>
+
+<button onclick="openMap()">
+
+Open Map
+
+</button>
+
+</section>
+
+<footer>
+
+<p>
+
+© 2026 Smart Trip Planner
+
+</p>
+
 </footer>
+
+<script src="script.js"></script>
+
 </body>
 </html>
