@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Trip Planner</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://kit.fontawesome.com/6b8b40c1b8.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+<header>
+
+    <h2>🌍 Smart Trip Planner</h2>
+
+    <nav>
+
+        <a href="#">Home</a>
+        <a href="#planner">Planner</a>
+        <a href="#places">Places</a>
+        <a href="#hotels">Hotels</a>
+        <a href="#bike">Bike Rental</a>
+
+        <button onclick="toggleTheme()" class="theme-btn">
+            🌙
+        </button>
+
+        <button onclick="logout()" class="logout-btn">
+            Logout
+        </button>
+
+    </nav>
+
+</header>
+
+<!-- Hero -->
+
+<section class="hero">
+
+    <h1>Plan Your Dream Trip</h1>
+
+    <p>
+        Get hotels, weather, bike rentals and tourist places in one click.
+    </p>
+
+</section>
+
+<!-- Planner -->
+
+<section id="planner" class="planner">
+
+    <h2>Trip Planner</h2>
+
+    <form action="/trip" method="POST" class="form">
+
+        <input
+            type="text"
+            name="source"
+            placeholder="Source"
+            required>
+
+        <input
+            type="text"
+            name="destination"
+            placeholder="Destination"
+            required>
+
+        <input
+            type="number"
+            name="days"
+            placeholder="Number of Days"
+            required>
+
+        <input
+            type="number"
+            name="budget"
+            placeholder="Budget"
+            required>
+
+        <button type="submit">
+            Plan Trip
+        </button>
+
+    </form>
+
+</section>
+
+<!-- Result -->
+
+<section>
+
+{% if hotel %}
+
+<div class="result">
+
+    <h2>Your Trip Plan</h2>
+
+    <p><b>Source:</b> {{ source }}</p>
+
+    <p><b>Destination:</b> {{ destination }}</p>
+
+    <p><b>Days:</b> {{ days }}</p>
+
+    <p><b>Recommended Hotel:</b> {{ hotel }}</p>
+
+    <p><b>Recommended Bike:</b> {{ bike }}</p>
+
+</div>
+
+{% endif %}
+
+</section>
+
+<!-- Tourist Places -->
+
+<section id="places">
+
+<h2>Popular Tourist Places</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>🏔 Ooty</h3>
+
+<p>Botanical Garden, Doddabetta Peak, Tea Estates.</p>
+
+</div>
+
+<div class="card">
+
+<h3>🌊 Kanyakumari</h3>
+
+<p>Sunrise, Vivekananda Rock, Beach.</p>
+
+</div>
+
+<div class="card">
+
+<h3>🏝 Goa</h3>
+
+<p>Beaches, Nightlife, Water Sports.</p>
+
+</div>
+
+<div class="card">
+
+<h3>⛰ Munnar</h3>
+
+<p>Tea Gardens, Echo Point, Hills.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Hotels -->
+
+<section id="hotels">
+
+<h2>Recommended Hotels</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>⭐⭐⭐⭐ Hotel Paradise</h3>
+
+<p>₹2500 / Night</p>
+
+</div>
+
+<div class="card">
+
+<h3>⭐⭐⭐⭐⭐ Luxury Inn</h3>
+
+<p>₹4500 / Night</p>
+
+</div>
+
+<div class="card">
+
+<h3>⭐⭐⭐ Budget Stay</h3>
+
+<p>₹1200 / Night</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Bike Rental -->
+
+<section id="bike">
+
+<h2>Bike Rentals</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Royal Enfield</h3>
+
+<p>₹1200 / Day</p>
+
+</div>
+
+<div class="card">
+
+<h3>Yamaha MT15</h3>
+
+<p>₹900 / Day</p>
+
+</div>
+
+<div class="card">
+
+<h3>Scooty</h3>
+
+<p>₹500 / Day</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Weather -->
+
+<section>
+
+<h2>Today's Weather</h2>
+
+<div class="weather">
+
+<h3>☀ Sunny</h3>
+
+<p>Temperature : 30°C</p>
+
+<p>Humidity : 60%</p>
+
+</div>
+
+</section>
+
+<!-- Google Maps -->
+
+<section>
+
+<h2>Open Google Maps</h2>
+
+<button onclick="openMap()">
+
+Open Map
+
+</button>
+
+</section>
+
+<footer>
+
+<p>
+
+© 2026 Smart Trip Planner
+
+</p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
