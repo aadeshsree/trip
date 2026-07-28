@@ -1,3 +1,4 @@
+from ai_recommend import get_trip_recommendation
 from flask import Flask, render_template, request, redirect
 import sqlite3
 
@@ -69,26 +70,38 @@ def trip():
     budget = int(request.form["budget"])
     days = request.form["days"]
 
+
+    # Normal recommendation logic
     if budget < 3000:
+
         hotel = "Budget Stay"
         bike = "Scooty"
 
     elif budget < 8000:
+
         hotel = "Hotel Paradise"
         bike = "Yamaha MT15"
 
     else:
+
         hotel = "Luxury Inn"
         bike = "Royal Enfield"
 
-    return render_template(
-        "index.html",
-        hotel=hotel,
-        bike=bike,
-        source=source,
-        destination=destination,
-        days=days
+
+
+        # AI Recommendation
+        ai_result = get_trip_recommendation(
+        source,
+        destination,
+        budget,
+        days
     )
+
+
+    return render_template(
+    "index.html",
+    ai_result=ai_result
+)
 
 
 if __name__ == "__main__":
